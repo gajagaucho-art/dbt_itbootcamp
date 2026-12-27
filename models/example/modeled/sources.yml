@@ -5,3 +5,6 @@ sources:
     schema: dbt_jgajic
     tables:
       - name: raw_dostave
+      - name: raw_kurirske_sluzbe
+      - name: raw_zone_dostave
+      - name: raw_zone_dostave_dodatak

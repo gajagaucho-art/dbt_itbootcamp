@@ -6,7 +6,7 @@ SELECT DISTINCT
   CAST(delivery_distance AS DOUBLE) AS delivery_distance, pickup_location_id, dropoff_location_id,
   payment_type, handling_fee, extra_fee, order_value,
   (unix_timestamp(dropoff_datetime) - unix_timestamp(pickup_datetime)) / 60 AS trajanje_min
-FROM workspace.dbt_jgajic.raw_dostave
+FROM {{ source('raw', 'raw_dostave') }}
 WHERE (package_count IS NULL OR CAST(package_count AS DOUBLE) > 0)
   AND CAST(replace(delivery_fee, ',', '.') AS DOUBLE) >= 0
   AND CAST(delivery_distance AS DOUBLE) > 0 AND CAST(delivery_distance AS DOUBLE) <= 100
